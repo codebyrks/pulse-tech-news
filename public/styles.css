@@ -1397,3 +1397,10 @@ body,
     scroll-behavior: auto !important;
   }
 }
+
+/* Improve active filter visibility in dark mode */
+html[data-theme="dark"] .chip.active {
+  background: var(--accent);
+  color: #0B1220;
+  border-color: var(--accent);
+}
