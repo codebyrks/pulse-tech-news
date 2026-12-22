@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F7FB" />
+  <meta name="description" content="Pulse — your daily briefing on tech, AI, agents, and startup news from trusted sources." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Pulse — Tech, AI & Startup News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('pulse-theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F1623' : '#F6F7FB');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Go to top">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 12H7L9 5L13 19L15 12H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-name">
+            <span class="brand-title">Pulse</span>
+            <span class="brand-tag">tech daily</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="live-pill" id="livePill" title="Feed status">
+            <span class="live-dot" id="liveDot"></span>
+            <span class="live-text" id="liveText">Live</span>
+          </div>
+          <button class="icon-btn" id="themeToggleBtn" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"></path>
+            </svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62z"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="refreshBtn" aria-label="Refresh news" title="Refresh">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          <span id="dateLabel">Your morning briefing</span>
+        </p>
+        <h1 class="hero-title">What's moving in <span class="hero-accent">tech</span> today.</h1>
+        <p class="hero-sub">AI, agents, startups, and the stories shaping the industry &mdash; pulled from trusted sources, in one place.</p>
+
+        <div class="search-wrap">
+          <label class="search" for="searchInput">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search topics, companies, sources..." autocomplete="off" spellcheck="false" />
+            <kbd class="search-kbd" id="searchKbd">/</kbd>
+          </label>
+        </div>
+      </section>
+
+      <section class="filters" aria-label="Filters">
+        <div class="filters-row" id="categoryRow">
+          <button class="chip active" data-category="all">All</button>
+          <button class="chip" data-category="ai"><span class="chip-dot dot-ai"></span>AI &amp; Agents</button>
+          <button class="chip" data-category="startups"><span class="chip-dot dot-startups"></span>Startups</button>
+          <button class="chip" data-category="tech"><span class="chip-dot dot-tech"></span>Big Tech</button>
+          <button class="chip" data-category="dev"><span class="chip-dot dot-dev"></span>Dev &amp; HN</button>
+          <button class="chip" data-category="security"><span class="chip-dot dot-security"></span>Security</button>
+        </div>
+        <div class="filters-meta">
+          <p class="meta-count" id="metaCount">Loading stories...</p>
+          <p class="meta-updated" id="metaUpdated"></p>
+        </div>
+      </section>
+
+      <section class="briefing" id="briefingSection" aria-label="Top story">
+        <!-- Top story injected here -->
+      </section>
+
+      <section class="feed-section">
+        <div class="section-head">
+          <h2 class="section-title">Latest stories</h2>
+          <p class="section-sub" id="sectionSub">From across the industry</p>
+        </div>
+        <div class="feed" id="feed">
+          <!-- Cards injected here -->
+        </div>
+        <div class="feed-footer" id="feedFooter">
+          <button class="load-more" id="loadMoreBtn" style="display:none;">Show more stories</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-logo">Pulse</span>
+          <p class="footer-note">A curated tech briefing. Headlines link to their original publishers.</p>
+        </div>
+        <div class="footer-sources">
+          <p class="footer-label">Sources</p>
+          <ul class="source-list" id="sourceList">
+            <li>TechCrunch</li>
+            <li>The Verge</li>
+            <li>Ars Technica</li>
+            <li>MIT Tech Review</li>
+            <li>VentureBeat</li>
+            <li>Wired</li>
+            <li>Hacker News</li>
+            <li>Sifted</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Built for your morning read. <span class="footer-muted">Not affiliated with listed publishers.</span></p>
+      </div>
+    </footer>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <template id="skeletonCardTpl">
+    <article class="card skeleton-card" aria-hidden="true">
+      <div class="skel skel-img"></div>
+      <div class="card-body">
+        <div class="skel skel-line skel-line-sm"></div>
+        <div class="skel skel-line"></div>
+        <div class="skel skel-line skel-line-mid"></div>
+        <div class="skel skel-line skel-line-sm"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "pulse-tech-news",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A mobile-friendly daily tech/AI/startup news dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "rss-parser": "^3.13.0"
+  }
+}
